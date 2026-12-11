@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الجهاز العضلي | عرض تفاعلي ثلاثي الأبعاد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bar"><i id="prog"></i></div>
+<main id="deck">
+
+<section class="slide title">
+  <div class="hero"><span class="chip">الفصل الثالث</span><h1>الجهاز العضلي</h1><p class="en">Muscular System</p>
+  <p class="sub">كيف تتقلّص العضلة؟ رحلة من الجسم إلى القطعة العضلية</p>
+  <button class="btn" onclick="go(1)">ابدأ الدرس ◂</button></div>
+  <canvas id="c0" class="bg3d"></canvas>
+</section>
+
+<section class="slide"><h2>أهداف الدرس وأهمية العضلات</h2>
+  <div class="grid3">
+    <div class="stat"><b data-n="600">0</b><span>عضلة في جسم الإنسان</span></div>
+    <div class="stat"><b data-n="40">0</b><span>% من كتلة الجسم</span></div>
+    <div class="stat"><b>3</b><span>أنواع: هيكلية • قلبية • ملساء</span></div>
+  </div>
+  <div class="card"><h3>وظائف العضلات</h3><ul class="pills"><li>إعطاء الجسم شكله</li><li>الحركة من مكان لآخر</li><li>حماية الجسم من الصدمات</li><li>مساعدة الهضم والتنفس والدورة الدموية</li></ul></div>
+</section>
+
+<section class="slide"><h2>أنواع الأنسجة العضلية <small>Types of Muscular Tissues</small></h2>
+  <div class="tabs" id="tt"></div>
+  <div class="card" id="tinfo"></div>
+</section>
+
+<section class="slide"><h2>تركيب العضلة الهيكلية <small>اسحب المجسّم لتدويره</small></h2>
+  <div class="split"><div class="stage"><canvas id="c1"></canvas></div>
+  <ol class="levels" id="lv"></ol></div>
+</section>
+
+<section class="slide"><h2>القطعة العضلية <small>Sarcomere</small></h2>
+  <div class="split"><div class="stage"><canvas id="c2"></canvas>
+    <div class="ctl"><button class="btn sm" id="play">▶ تشغيل</button><input type="range" id="sl" min="0" max="100" value="0"><span id="st">مسترخية</span></div></div>
+  <div class="side"><div class="meter" id="mt"></div>
+  <p class="note">القطعة العضلية: وحدة وظيفية تحدّها خطّا Z. خيوط الأكتين (رفيعة) ترتبط بخط Z، وخيوط الميوسين (سميكة) في الوسط.</p></div></div>
+</section>
+
+<section class="slide"><h2>انقباض العضلة: التنبيه العصبي</h2>
+  <div class="steps" id="ns"></div>
+  <div class="card" id="nsi"></div>
+</section>
+
+<section class="slide"><h2>قانون الكل أو العدم والانقباض المتدرّج</h2>
+  <div class="grid2">
+   <div class="card"><h3>الليف العضلي: الكل أو العدم</h3><p>شدة المنبّه أقل من جهد العتبة ← <b>لا ينقبض</b>.<br>شدة المنبّه ≥ جهد العتبة ← <b>ينقبض بأقصى انقباض</b>.</p></div>
+   <div class="card"><h3>العضلة: انقباض متدرّج</h3><p>بزيادة شدة المنبّه يزداد عدد العصبونات الحركية المنبّهة، فيزداد عدد الألياف المنقبضة، وتصل العضلة لأقصى انقباض عند انقباض <b>جميع</b> أليافها.</p></div></div>
+  <div class="card"><h3>جرّب: شدة المنبّه</h3><input type="range" id="sti" min="0" max="100" value="0"><div id="fib"></div><p id="stt" class="note"></p></div>
+</section>
+
+<section class="slide"><h2>نموذج الخيوط المنزلقة <small>Sliding Filament</small></h2>
+  <p class="lead">هكسلي وهانسون: خيوط الأكتين تنزلق على الميوسين فيقترب خطّا Z، فيقصر الشريط I والقطعة والعضلة.</p>
+  <div class="split"><div class="side"><div class="steps v" id="cs"></div></div><div class="card" id="csi"></div></div>
+</section>
+
+<section class="slide"><h2>المشكلات الصحية للجهاز العضلي</h2>
+  <div class="tabs" id="ht"></div><div class="card" id="hinfo"></div>
+</section>
+
+<section class="slide"><h2>نشاط: قارن بين الأنسجة العضلية</h2>
+  <p class="lead">فكّر ثم اضغط الخانة لتظهر الإجابة</p>
+  <table id="lab"></table>
+</section>
+
+<section class="slide"><h2>أسئلة الدرس</h2><div id="qs"></div></section>
+
+</main>
+<nav><button onclick="go(cur+1)" aria-label="التالي">▸</button><span id="cnt"></span><button onclick="go(cur-1)" aria-label="السابق">◂</button><button onclick="fs()" aria-label="ملء الشاشة">⛶</button></nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="app.js"></script>
+</body></html>
